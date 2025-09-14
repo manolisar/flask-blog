@@ -1,0 +1,437 @@
+{% extends 'base.html' %}
+{% block title %}Admin · War & Peace{% endblock %}
+{% block content %}
+
+{% if mode == 'login' %}
+<!-- Login Form -->
+<div class="max-w-md mx-auto">
+  <div class="text-center mb-8">
+    <div class="inline-flex items-center px-4 py-2 rounded-full bg-primary/8 text-primary text-sm font-medium mb-8 shadow-apple-card">
+      🔐 Admin Access
+    </div>
+    <h1 class="text-2xl font-semibold text-apple-text mb-3 tracking-tight">Welcome Back</h1>
+    <p class="text-apple-darkgray">Enter your password to access the admin panel</p>
+  </div>
+
+  <div class="bg-white rounded-apple-lg shadow-apple border-0 overflow-hidden">
+    
+    <div class="p-8">
+      {% if error %}
+      <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-apple">
+        <div class="flex items-center">
+          <svg class="w-5 h-5 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <p class="text-red-700 text-sm font-medium">{{ error }}</p>
+        </div>
+      </div>
+      {% endif %}
+
+      <form method="post" action="{{ url_for('login') }}" class="space-y-6">
+        <div>
+          <label for="password" class="block text-sm font-semibold text-apple-text mb-3">Password</label>
+          <input 
+            type="password" 
+            id="password"
+            name="password" 
+            placeholder="Enter admin password" 
+            class="w-full px-4 py-3 bg-apple-gray/30 border-0 rounded-apple focus:ring-2 focus:ring-primary/20 focus:bg-white transition-all duration-200 text-apple-text"
+            required
+            autofocus
+          >
+        </div>
+        
+        <button type="submit" class="w-full px-6 py-3 bg-primary text-white rounded-apple hover:bg-primary/90 hover:shadow-apple-hover transition-all duration-200 font-medium flex items-center justify-center">
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
+          </svg>
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% else %}
+<!-- Dashboard Stats -->
+{% if stats %}
+<div class="grid gap-6 md:grid-cols-3 mb-12">
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+    <div class="h-2 bg-gradient-to-r from-blue-500 to-blue-600"></div>
+    <div class="p-6">
+      <div class="flex items-center">
+        <div class="p-2 bg-blue-100 rounded-lg">
+          <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-gray-600">Total Chronicles</p>
+          <p class="text-2xl font-bold text-gray-900">{{ stats.total_posts }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+    <div class="h-2 bg-gradient-to-r from-green-500 to-green-600"></div>
+    <div class="p-6">
+      <div class="flex items-center">
+        <div class="p-2 bg-green-100 rounded-lg">
+          <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+          </svg>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-gray-600">Total Views</p>
+          <p class="text-2xl font-bold text-gray-900">{{ stats.total_views }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+    <div class="h-2 bg-gradient-to-r from-purple-500 to-purple-600"></div>
+    <div class="p-6">
+      <div class="flex items-center">
+        <div class="p-2 bg-purple-100 rounded-lg">
+          <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+          </svg>
+        </div>
+        <div class="ml-4">
+          <p class="text-sm font-medium text-gray-600">Avg. Views</p>
+          <p class="text-2xl font-bold text-gray-900">{{ (stats.total_views / stats.total_posts) | round(1) if stats.total_posts > 0 else 0 }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- Recent Posts -->
+{% if recent_posts %}
+<div class="mb-12">
+  <div class="flex items-center justify-between mb-6">
+    <h2 class="text-2xl font-bold text-gray-900">Recent Chronicles</h2>
+    <a href="{{ url_for('manage_posts') }}" class="text-primary hover:underline text-sm font-medium flex items-center">
+      Manage All Chronicles
+      <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+      </svg>
+    </a>
+  </div>
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+    <div class="h-2 bg-gradient-to-r from-primary to-secondary"></div>
+    <div class="divide-y divide-gray-200">
+      {% for post in recent_posts %}
+      <div class="p-4 hover:bg-gray-50 transition-colors duration-200">
+        <div class="flex items-center justify-between">
+          <div class="flex-1">
+            <h3 class="font-semibold text-gray-900 mb-1">{{ post.title }}</h3>
+            <div class="flex items-center space-x-4 text-sm text-gray-500">
+              <span>{{ post.created_at.strftime('%B %d, %Y') }}</span>
+              <span>{{ post.view_count }} views</span>
+              <span>{{ post.get_reading_time() }} min read</span>
+            </div>
+          </div>
+          <div class="flex items-center space-x-3">
+            <a href="{{ url_for('post_detail', slug=post.slug) }}" class="text-primary hover:underline text-sm font-medium">
+              View
+            </a>
+            <a href="{{ url_for('edit_post', post_id=post.id) }}" class="text-blue-600 hover:underline text-sm font-medium">
+              Edit
+            </a>
+            <button onclick="deletePost({{ post.id }}, '{{ post.title }}')" class="text-red-600 hover:underline text-sm font-medium">
+              Delete
+            </button>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- Editor Form -->
+<div class="max-w-4xl mx-auto">
+  <div class="text-center mb-8">
+    <div class="inline-flex items-center px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
+      📝 Chronicle Creation
+    </div>
+    <h1 class="text-3xl font-bold text-gray-900 mb-2">{{ 'Edit Chronicle' if edit_post else 'Write New Chronicle' }}</h1>
+    <p class="text-gray-600">{{ 'Update your historical narrative' if edit_post else 'Document the grand narratives of history and politics' }}</p>
+  </div>
+
+  <!-- Upload Options -->
+  {% if not edit_post %}
+  <div class="mb-8">
+    <div class="flex items-center justify-center space-x-4">
+      <button onclick="showManualEditor()" id="manual-btn" class="px-6 py-3 rounded-lg bg-primary text-white font-medium transition-colors duration-200">
+        ✍️ Write Manually
+      </button>
+      <button onclick="showUploadForm()" id="upload-btn" class="px-6 py-3 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300 font-medium transition-colors duration-200">
+        📄 Upload Document
+      </button>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Upload Form (Hidden by default) -->
+  {% if not edit_post %}
+  <div id="upload-form" class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-8 hidden">
+    <div class="h-2 bg-gradient-to-r from-primary to-secondary"></div>
+    
+    <div class="p-8">
+      <h2 class="text-xl font-semibold text-gray-900 mb-4">Upload Document</h2>
+      <p class="text-gray-600 mb-6">Upload a formatted document to automatically convert it to a chronicle. Supported formats: Word (.docx), PDF, Markdown (.md), LaTeX (.tex), RTF, and plain text.</p>
+      
+      <form method="post" action="{{ url_for('upload_document') }}" enctype="multipart/form-data" class="space-y-6">
+        <div>
+          <label for="file" class="block text-sm font-medium text-gray-700 mb-2">Choose Document</label>
+          <div class="relative">
+            <input 
+              type="file" 
+              id="file" 
+              name="file" 
+              accept=".docx,.pdf,.md,.markdown,.tex,.txt,.rtf"
+              class="block w-full text-sm text-gray-500 file:mr-4 file:py-3 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-primary file:text-white hover:file:bg-primary/90 file:cursor-pointer cursor-pointer"
+              required
+              onchange="showFileName(this)"
+            >
+          </div>
+          <div id="file-info" class="mt-2 text-sm text-gray-500 hidden">
+            <p class="flex items-center">
+              <svg class="w-4 h-4 mr-1 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span id="selected-file"></span>
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+          <div class="flex">
+            <svg class="w-5 h-5 text-blue-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <div class="text-sm text-blue-700">
+              <p class="font-medium">Conversion Notes:</p>
+              <ul class="mt-1 space-y-1">
+                <li>• The document title will be extracted automatically</li>
+                <li>• Formatting will be preserved where possible</li>
+                <li>• Images and complex layouts may not convert perfectly</li>
+                <li>• You can edit the converted content after upload</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-6 border-t border-gray-200">
+          <div class="text-sm text-gray-500">
+            Maximum file size: 16MB
+          </div>
+          <div class="flex items-center space-x-3">
+            <button type="button" onclick="showManualEditor()" class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors duration-200 font-medium">
+              Cancel
+            </button>
+            <button type="submit" class="px-8 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors duration-200 font-medium flex items-center">
+              <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+              </svg>
+              Upload & Convert
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Manual Editor Form -->
+  <div id="manual-form" class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+    <div class="h-2 bg-gradient-to-r from-primary to-secondary"></div>
+    
+    <div class="p-8">
+      {% if error %}
+      <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-apple">
+        <div class="flex items-center">
+          <svg class="w-5 h-5 text-red-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <p class="text-red-700 text-sm font-medium">{{ error }}</p>
+        </div>
+      </div>
+      {% endif %}
+
+      <form method="post" action="{{ url_for('update_post', post_id=edit_post.id) if edit_post else url_for('create_post') }}" class="space-y-6">
+        <div>
+          <label for="title" class="block text-sm font-medium text-gray-700 mb-2">Chronicle Title</label>
+          <input 
+            type="text" 
+            id="title"
+            name="title" 
+            placeholder="Enter an engaging title..." 
+            value="{{ edit_post.title if edit_post else '' }}"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors duration-200 text-lg"
+            required
+          >
+        </div>
+        
+        <div>
+          <label for="body" class="block text-sm font-medium text-gray-700 mb-2">Chronicle Content</label>
+          <textarea 
+            id="body"
+            name="body" 
+            rows="12" 
+            placeholder="Chronicle the events, analyze the politics, explore the human drama..."
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors duration-200 resize-none"
+            required
+          >{{ edit_post.body if edit_post else '' }}</textarea>
+          <p class="mt-2 text-sm text-gray-500">
+            <span id="char-count">0</span> characters
+          </p>
+        </div>
+
+
+        <div class="flex items-center justify-between pt-6 border-t border-gray-200">
+          <div class="text-sm text-gray-500">
+            Ready to document history?
+          </div>
+          <div class="flex items-center space-x-3">
+            <button 
+              type="button" 
+              onclick="previewPost()"
+              class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors duration-200 font-medium"
+            >
+              Preview
+            </button>
+            <button 
+              type="submit" 
+              class="px-8 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors duration-200 font-medium flex items-center"
+            >
+              <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+              </svg>
+              {{ 'Update Chronicle' if edit_post else 'Publish Chronicle' }}
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Preview Modal (hidden by default) -->
+  <div id="preview-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[80vh] overflow-y-auto">
+      <div class="p-6 border-b border-gray-200">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-semibold">Chronicle Preview</h3>
+          <button onclick="closePreview()" class="text-gray-500 hover:text-gray-700">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div id="preview-content" class="p-6">
+        <!-- Preview content will be inserted here -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const bodyTextarea = document.getElementById('body');
+  const charCount = document.getElementById('char-count');
+  
+  if (bodyTextarea && charCount) {
+    // Set initial count for existing content
+    charCount.textContent = bodyTextarea.value.length;
+    
+    bodyTextarea.addEventListener('input', function() {
+      charCount.textContent = this.value.length;
+    });
+  }
+});
+
+function previewPost() {
+  const title = document.getElementById('title').value;
+  const body = document.getElementById('body').value;
+  const previewContent = document.getElementById('preview-content');
+  const modal = document.getElementById('preview-modal');
+  
+  if (!title.trim() || !body.trim()) {
+    alert('Please fill in both title and content before previewing.');
+    return;
+  }
+  
+  previewContent.innerHTML = `
+    <h1 class="text-3xl font-bold mb-4">${title}</h1>
+    <div class="whitespace-pre-wrap text-gray-700 leading-relaxed">${body}</div>
+  `;
+  
+  modal.classList.remove('hidden');
+}
+
+function closePreview() {
+  document.getElementById('preview-modal').classList.add('hidden');
+}
+
+function deletePost(postId, postTitle) {
+  if (confirm(`Are you sure you want to delete the chronicle "${postTitle}"? This action cannot be undone.`)) {
+    // Create a form and submit it
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = `/delete/${postId}`;
+    document.body.appendChild(form);
+    form.submit();
+  }
+}
+
+function showManualEditor() {
+  const manualBtn = document.getElementById('manual-btn');
+  const uploadBtn = document.getElementById('upload-btn');
+  const manualForm = document.getElementById('manual-form');
+  const uploadForm = document.getElementById('upload-form');
+  
+  if (manualBtn) manualBtn.className = 'px-6 py-3 rounded-lg bg-primary text-white font-medium transition-colors duration-200';
+  if (uploadBtn) uploadBtn.className = 'px-6 py-3 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300 font-medium transition-colors duration-200';
+  if (manualForm) manualForm.classList.remove('hidden');
+  if (uploadForm) uploadForm.classList.add('hidden');
+}
+
+function showUploadForm() {
+  const manualBtn = document.getElementById('manual-btn');
+  const uploadBtn = document.getElementById('upload-btn');
+  const manualForm = document.getElementById('manual-form');
+  const uploadForm = document.getElementById('upload-form');
+  
+  if (uploadBtn) uploadBtn.className = 'px-6 py-3 rounded-lg bg-primary text-white font-medium transition-colors duration-200';
+  if (manualBtn) manualBtn.className = 'px-6 py-3 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300 font-medium transition-colors duration-200';
+  if (uploadForm) uploadForm.classList.remove('hidden');
+  if (manualForm) manualForm.classList.add('hidden');
+}
+
+function showFileName(input) {
+  const fileInfo = document.getElementById('file-info');
+  const selectedFile = document.getElementById('selected-file');
+  
+  if (input.files && input.files[0]) {
+    const fileName = input.files[0].name;
+    const fileSize = (input.files[0].size / 1024 / 1024).toFixed(2);
+    selectedFile.textContent = `${fileName} (${fileSize} MB)`;
+    fileInfo.classList.remove('hidden');
+  } else {
+    fileInfo.classList.add('hidden');
+  }
+}
+
+
+</script>
+{% endif %}
+
+{% endblock %}

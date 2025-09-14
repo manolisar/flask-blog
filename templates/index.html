@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}Home · Ἱστορίης ἀπόδεξις — Ηρόδοτος{% endblock %}
+{% block content %}
+
+<!-- Hero Section -->
+<div class="text-center mb-12">
+  <div class="inline-flex items-center px-4 py-2 rounded-full bg-primary/8 text-primary text-sm font-medium mb-8 shadow-apple-card">
+    📚 Inspired by Leo Tolstoy
+  </div>
+  <h1 class="text-4xl md:text-5xl font-semibold text-apple-text mb-6 leading-tight tracking-tight">
+    History, Politics &
+    <span class="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">The Drama They Create</span>
+  </h1>
+  <p class="text-lg text-apple-darkgray max-w-2xl mx-auto mb-10 font-medium leading-relaxed">
+    Exploring the intricate tapestry of human affairs, power struggles, and the stories that shape our world.
+  </p>
+  {% if is_admin %}
+  <a href="{{ url_for('admin') }}" class="inline-flex items-center px-6 py-3 rounded-apple bg-primary text-white hover:bg-primary/90 hover:shadow-apple-hover transition-all duration-200 font-medium">
+    ✍️ Write New Post
+  </a>
+  {% endif %}
+</div>
+
+<!-- Posts Section -->
+<div class="mb-8">
+  <div class="flex items-center justify-between mb-10">
+    <h2 class="text-2xl font-semibold text-apple-text tracking-tight">Latest Chronicles</h2>
+    {% if posts|length > 0 %}
+    <span class="text-apple-darkgray text-sm font-medium">{{ posts|length }} chronicle{{ 's' if posts|length != 1 else '' }}</span>
+    {% endif %}
+  </div>
+
+  {% if posts %}
+  <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    {% for p in posts %}
+    <article class="group">
+      <a href="{{ url_for('post_detail', slug=p.slug) }}" class="block">
+        <div class="bg-white rounded-apple-lg shadow-apple hover:shadow-apple-hover transition-all duration-300 overflow-hidden border-0 group-hover:scale-[1.02]">
+          
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-4">
+              <time class="text-sm text-apple-darkgray font-medium">
+                {{ p.created_at.strftime('%B %d, %Y') }}
+              </time>
+              <div class="w-1.5 h-1.5 rounded-full bg-primary/40"></div>
+            </div>
+            
+            <h3 class="text-lg font-semibold text-apple-text mb-3 group-hover:text-primary transition-colors duration-200 leading-snug">
+              {{ p.title }}
+            </h3>
+            
+            <p class="text-apple-darkgray text-sm mb-6 leading-relaxed line-clamp-3">
+              {{ p.excerpt or p.body[:150] + '...' }}
+            </p>
+            
+            <div class="flex items-center text-primary font-medium text-sm">
+              Read more
+              <svg class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </a>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <!-- Empty state -->
+  <div class="text-center py-20">
+    <div class="w-20 h-20 mx-auto mb-8 rounded-full bg-apple-gray/50 flex items-center justify-center shadow-apple-card">
+      <svg class="w-10 h-10 text-apple-darkgray" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+      </svg>
+    </div>
+    <h3 class="text-xl font-semibold text-apple-text mb-3">No chronicles yet</h3>
+    <p class="text-apple-darkgray mb-8 max-w-md mx-auto">Begin documenting the grand narratives of our time!</p>
+    {% if is_admin %}
+    <a href="{{ url_for('admin') }}" class="inline-flex items-center px-6 py-3 rounded-apple bg-primary text-white hover:bg-primary/90 hover:shadow-apple-hover transition-all duration-200 font-medium">
+      ⚔️ Write Your First Chronicle
+    </a>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,319 @@
+{% extends 'base.html' %}
+{% block title %}{{ post.title }} · Ἱστορίης ἀπόδεξις{% endblock %}
+{% block content %}
+
+<!-- Back button -->
+<div class="mb-6">
+  <a href="{{ url_for('index') }}" class="inline-flex items-center text-apple-darkgray hover:text-primary transition-all duration-200 px-3 py-2 rounded-apple hover:bg-apple-gray/40">
+    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+    </svg>
+    Back to all chronicles
+  </a>
+</div>
+
+<article class="max-w-4xl mx-auto">
+  <!-- Article header -->
+  <header class="text-center mb-10">
+    <div class="inline-flex items-center px-4 py-2 rounded-full bg-primary/8 text-primary text-sm font-medium mb-8 shadow-apple-card">
+      📜 Chronicle
+    </div>
+    
+    <h1 class="text-3xl md:text-4xl font-semibold text-apple-text mb-8 leading-tight tracking-tight">
+      {{ post.title }}
+    </h1>
+    
+    <div class="flex items-center justify-center space-x-6 text-apple-darkgray">
+      <div class="flex items-center">
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+        </svg>
+        <time datetime="{{ post.created_at.isoformat() }}">
+          {{ post.created_at.strftime('%B %d, %Y') }}
+        </time>
+      </div>
+      
+      <div class="flex items-center">
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <span>{{ post.get_reading_time() }} min read</span>
+      </div>
+      
+      <div class="flex items-center">
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+        </svg>
+        <span>{{ post.view_count }} views</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Article content -->
+  <div class="bg-white rounded-apple-lg shadow-apple border-0 overflow-hidden">
+    
+    <div class="p-8 md:p-12">
+      <div class="max-w-none">
+        <div class="text-apple-text leading-relaxed">{{ post.body|safe }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Article footer -->
+  <footer class="mt-12 pt-8 border-t border-apple-gray/30">
+    <div class="flex flex-col sm:flex-row items-center justify-between">
+      <div class="flex items-center space-x-4 mb-6 sm:mb-0">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-primary to-secondary flex items-center justify-center shadow-apple-card">
+          <span class="text-white font-bold text-lg">⚔️</span>
+        </div>
+        <div>
+          <p class="font-semibold text-apple-text">Ἱστορίαι Editorial</p>
+          <p class="text-sm text-apple-darkgray">Recording the deeds of power and time</p>
+        </div>
+      </div>
+      
+      <div class="flex items-center space-x-4">
+        {% if is_admin %}
+        <a href="{{ url_for('edit_post', post_id=post.id) }}" class="inline-flex items-center px-4 py-2 rounded-apple bg-primary text-white hover:bg-primary/90 hover:shadow-apple-hover transition-all duration-200 text-sm font-medium">
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+          </svg>
+          Edit Chronicle
+        </a>
+        {% endif %}
+        
+        <button onclick="sharePost()" class="inline-flex items-center px-4 py-2 rounded-apple bg-apple-gray text-apple-text hover:bg-apple-darkgray/20 hover:shadow-apple transition-all duration-200 text-sm font-medium">
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"></path>
+          </svg>
+          Share
+        </button>
+        
+        <button onclick="showCitationModal()" class="inline-flex items-center px-4 py-2 rounded-apple bg-apple-gray text-apple-text hover:bg-apple-darkgray/20 hover:shadow-apple transition-all duration-200 text-sm font-medium">
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+          Cite
+        </button>
+        
+        <button onclick="printPost()" class="inline-flex items-center px-4 py-2 rounded-apple bg-apple-gray text-apple-text hover:bg-apple-darkgray/20 hover:shadow-apple transition-all duration-200 text-sm font-medium">
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+          </svg>
+          Print
+        </button>
+      </div>
+    </div>
+  </footer>
+</article>
+
+<!-- Related Posts -->
+{% if related_posts %}
+<section class="mt-16 pt-16 border-t border-apple-gray/30">
+  <div class="text-center mb-12">
+    <h2 class="text-2xl font-semibold text-apple-text mb-4 tracking-tight">More Chronicles</h2>
+    <p class="text-apple-darkgray">Continue exploring the narratives that shape our world</p>
+  </div>
+  
+  <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+    {% for related_post in related_posts %}
+    <article class="group">
+      <a href="{{ url_for('post_detail', slug=related_post.slug) }}" class="block">
+        <div class="bg-white rounded-apple-lg shadow-apple hover:shadow-apple-hover transition-all duration-300 overflow-hidden border-0 group-hover:scale-[1.02]">
+          
+          <div class="p-6">
+            <div class="flex items-center justify-between mb-4">
+              <time class="text-sm text-apple-darkgray font-medium">
+                {{ related_post.created_at.strftime('%B %d, %Y') }}
+              </time>
+              <div class="flex items-center text-sm text-apple-darkgray">
+                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                </svg>
+                {{ related_post.view_count }}
+              </div>
+            </div>
+            
+            <h3 class="text-lg font-semibold text-apple-text mb-3 group-hover:text-primary transition-colors duration-200 line-clamp-2 leading-snug">
+              {{ related_post.title }}
+            </h3>
+            
+            <p class="text-apple-darkgray text-sm line-clamp-3 mb-4 leading-relaxed">
+              {{ related_post.excerpt or related_post.body[:150] + '...' }}
+            </p>
+            
+            <div class="flex items-center justify-between">
+              <div class="text-primary font-medium text-sm group-hover:underline flex items-center">
+                Read more
+                <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </div>
+              <span class="text-xs text-gray-500">{{ related_post.get_reading_time() }} min read</span>
+            </div>
+          </div>
+        </div>
+      </a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- Citation Modal -->
+<div id="citationModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-apple-lg shadow-apple max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+    <div class="sticky top-0 bg-white border-b border-apple-gray/50 p-6 rounded-t-apple-lg">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-semibold text-apple-text flex items-center">
+          <svg class="w-5 h-5 mr-2 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+          </svg>
+          Cite This Chronicle
+        </h3>
+        <button onclick="hideCitationModal()" class="text-apple-darkgray hover:text-apple-text transition-colors rounded-apple p-1 hover:bg-apple-gray/40">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    
+    <div class="p-6">
+      <!-- Citation Format Tabs -->
+      <div class="flex space-x-1 bg-gray-100 rounded-lg p-1 mb-6">
+        <button onclick="showCitationFormat('apa')" id="apa-tab" class="flex-1 px-3 py-2 text-sm font-medium rounded-md bg-white text-primary shadow-sm">APA</button>
+        <button onclick="showCitationFormat('mla')" id="mla-tab" class="flex-1 px-3 py-2 text-sm font-medium rounded-md text-gray-600 hover:text-gray-900">MLA</button>
+        <button onclick="showCitationFormat('chicago')" id="chicago-tab" class="flex-1 px-3 py-2 text-sm font-medium rounded-md text-gray-600 hover:text-gray-900">Chicago</button>
+        <button onclick="showCitationFormat('harvard')" id="harvard-tab" class="flex-1 px-3 py-2 text-sm font-medium rounded-md text-gray-600 hover:text-gray-900">Harvard</button>
+      </div>
+      
+      <!-- Citation Content -->
+      <div id="apa-citation" class="citation-format">
+        <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 font-mono text-sm leading-relaxed select-all">
+          <div id="apa-text">War & Peace Editorial. ({{ post.created_at.strftime('%Y, %B %d') }}). {{ post.title }}. <em>War & Peace</em>. Retrieved from {{ url_for('post_detail', slug=post.slug, _external=True) }}</div>
+        </div>
+        <button onclick="copyCitation('apa')" class="mt-3 inline-flex items-center px-3 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors">
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+          </svg>
+          Copy APA Citation
+        </button>
+      </div>
+      
+      <div id="mla-citation" class="citation-format hidden">
+        <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 font-mono text-sm leading-relaxed select-all">
+          <div id="mla-text">War & Peace Editorial. "{{ post.title }}." <em>War & Peace</em>, {{ post.created_at.strftime('%d %b %Y') }}, {{ url_for('post_detail', slug=post.slug, _external=True) }}.</div>
+        </div>
+        <button onclick="copyCitation('mla')" class="mt-3 inline-flex items-center px-3 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors">
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+          </svg>
+          Copy MLA Citation
+        </button>
+      </div>
+      
+      <div id="chicago-citation" class="citation-format hidden">
+        <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 font-mono text-sm leading-relaxed select-all">
+          <div id="chicago-text">War & Peace Editorial. "{{ post.title }}." War & Peace. {{ post.created_at.strftime('%B %d, %Y') }}. {{ url_for('post_detail', slug=post.slug, _external=True) }}.</div>
+        </div>
+        <button onclick="copyCitation('chicago')" class="mt-3 inline-flex items-center px-3 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors">
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+          </svg>
+          Copy Chicago Citation
+        </button>
+      </div>
+      
+      <div id="harvard-citation" class="citation-format hidden">
+        <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 font-mono text-sm leading-relaxed select-all">
+          <div id="harvard-text">War & Peace Editorial {{ post.created_at.strftime('%Y') }}, '{{ post.title }}', <em>War & Peace</em>, {{ post.created_at.strftime('%d %B') }}, &lt;{{ url_for('post_detail', slug=post.slug, _external=True) }}&gt;.</div>
+        </div>
+        <button onclick="copyCitation('harvard')" class="mt-3 inline-flex items-center px-3 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors">
+          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+          </svg>
+          Copy Harvard Citation
+        </button>
+      </div>
+      
+      <div class="mt-6 pt-6 border-t border-gray-200">
+        <div class="text-sm text-gray-600">
+          <p class="font-medium mb-2">📚 About Academic Citations:</p>
+          <p>These citations are automatically generated for "War & Peace" chronicles. Please verify formatting according to your institution's requirements before use in academic work.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Citation Modal Functions
+function showCitationModal() {
+  document.getElementById('citationModal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function hideCitationModal() {
+  document.getElementById('citationModal').classList.add('hidden');
+  document.body.style.overflow = 'auto';
+}
+
+function showCitationFormat(format) {
+  // Hide all citation formats
+  document.querySelectorAll('.citation-format').forEach(el => el.classList.add('hidden'));
+  
+  // Remove active state from all tabs
+  document.querySelectorAll('[id$="-tab"]').forEach(tab => {
+    tab.classList.remove('bg-white', 'text-primary', 'shadow-sm');
+    tab.classList.add('text-gray-600');
+  });
+  
+  // Show selected format
+  document.getElementById(format + '-citation').classList.remove('hidden');
+  
+  // Activate selected tab
+  const activeTab = document.getElementById(format + '-tab');
+  activeTab.classList.add('bg-white', 'text-primary', 'shadow-sm');
+  activeTab.classList.remove('text-gray-600');
+}
+
+function copyCitation(format) {
+  const citationText = document.getElementById(format + '-text').textContent;
+  navigator.clipboard.writeText(citationText).then(() => {
+    // Show success feedback
+    const button = event.target.closest('button');
+    const originalText = button.innerHTML;
+    button.innerHTML = `
+      <svg class="w-4 h-4 mr-2 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+      </svg>
+      Copied!
+    `;
+    button.classList.add('text-green-700', 'bg-green-50', 'border-green-300');
+    
+    setTimeout(() => {
+      button.innerHTML = originalText;
+      button.classList.remove('text-green-700', 'bg-green-50', 'border-green-300');
+    }, 2000);
+  });
+}
+
+// Close modal when clicking outside
+document.getElementById('citationModal').addEventListener('click', function(e) {
+  if (e.target === this) {
+    hideCitationModal();
+  }
+});
+
+// Close modal with Escape key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    hideCitationModal();
+  }
+});
+</script>
+
+{% endblock %}

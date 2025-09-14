@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% block title %}Search: {{ query }} · War & Peace{% endblock %}
+{% block content %}
+
+<!-- Search Header -->
+<div class="mb-8">
+  <div class="inline-flex items-center px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6">
+    🔍 Search Results
+  </div>
+  <h1 class="text-3xl font-bold text-gray-900 mb-2">
+    Results for "{{ query }}"
+  </h1>
+  <p class="text-gray-600">
+    {% if posts %}
+      Found {{ posts|length }} chronicle{{ 's' if posts|length != 1 else '' }} matching your search
+    {% else %}
+      No chronicles found matching your search
+    {% endif %}
+  </p>
+</div>
+
+<!-- Search Form -->
+<div class="mb-12">
+  <form action="{{ url_for('search') }}" method="GET" class="max-w-2xl">
+    <div class="relative">
+      <input 
+        type="text" 
+        name="q" 
+        value="{{ query }}"
+        placeholder="Search chronicles..." 
+        class="w-full px-6 py-4 border border-gray-300 rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent text-lg pl-14"
+        autofocus
+      >
+      <svg class="absolute left-4 top-1/2 transform -translate-y-1/2 w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+      </svg>
+    </div>
+  </form>
+</div>
+
+<!-- Results -->
+{% if posts %}
+<div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+  {% for post in posts %}
+  <article class="group">
+    <a href="{{ url_for('post_detail', slug=post.slug) }}" class="block">
+      <div class="bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-100 group-hover:border-primary/20">
+        <!-- Post header with gradient -->
+        <div class="h-2 bg-gradient-to-r from-primary to-secondary"></div>
+        
+        <div class="p-6">
+          <div class="flex items-center justify-between mb-4">
+            <time class="text-sm text-gray-500 font-medium">
+              {{ post.created_at.strftime('%B %d, %Y') }}
+            </time>
+            <div class="flex items-center text-sm text-gray-500">
+              <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+              </svg>
+              {{ post.view_count }}
+            </div>
+          </div>
+          
+          <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition-colors duration-200 line-clamp-2">
+            {{ post.title }}
+          </h3>
+          
+          <p class="text-gray-600 line-clamp-3 mb-4 leading-relaxed">
+            {{ post.excerpt or post.body[:150] + '...' }}
+          </p>
+          
+          <div class="flex items-center justify-between">
+            <div class="text-primary font-medium text-sm group-hover:underline flex items-center">
+              Read more
+              <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </div>
+            <span class="text-xs text-gray-500">{{ post.get_reading_time() }} min read</span>
+          </div>
+        </div>
+      </div>
+    </a>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<!-- Empty state -->
+<div class="text-center py-16">
+  <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gray-100 flex items-center justify-center">
+    <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+    </svg>
+  </div>
+  <h3 class="text-xl font-semibold text-gray-900 mb-2">No results found</h3>
+  <p class="text-gray-600 mb-6">Try different keywords or browse all chronicles instead.</p>
+  <a href="{{ url_for('index') }}" class="inline-flex items-center px-6 py-3 rounded-lg bg-primary text-white hover:bg-primary/90 transition-colors duration-200 font-medium">
+    Browse All Chronicles
+  </a>
+</div>
+{% endif %}
+
+{% endblock %}
